@@ -1,0 +1,40 @@
+{
+  "name": "domain",
+  "version": "0.1.0",
+  "class": "optional",
+  "contracts_version": "^0.2",
+  "core_constraint": "^0.1",
+  "dependencies": [],
+  "capabilities": [
+    {
+      "id": "domain.connections",
+      "extension_contract": "SiloKit\\Contracts\\Domain\\DomainConnections",
+      "extension_contract_version": "0.2.0"
+    },
+    {
+      "id": "domain.readiness",
+      "extension_contract": "SiloKit\\Contracts\\Readiness\\ReadinessCheck",
+      "extension_contract_version": "0.1.0"
+    }
+  ],
+  "permissions": {
+    "database": "via_core_repositories",
+    "network_hosts": [],
+    "secrets": [],
+    "actions": [
+      "CREATE",
+      "VERIFY",
+      "ACTIVATE",
+      "RELEASE",
+      "CONNECT",
+      "REPOINT",
+      "DISCONNECT"
+    ]
+  },
+  "events": {
+    "publishes": [],
+    "subscribes": []
+  },
+  "owner": "silokit-domain",
+  "isolation": "in_process_trusted"
+}
