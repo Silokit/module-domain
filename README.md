@@ -52,9 +52,10 @@ Policy: `CREATE`, `VERIFY`, `ACTIVATE`, `RELEASE` on `domain`; `CONNECT`, `REPOI
 
 - **Real adapters:** Cloudflare DNS, ACME certificates, hosting probes.
 - **Registrar purchase and transfer:** spends money, so it's blocked.
-- **Who provides the interfaces this module calls:** Core's implementation of `ApprovedChanges` (the
-  sensitive-change approval workflow) and `module-deploy`'s `Deployments`. Until they exist, this
-  module can only run with test stand-ins, which fail closed.
+- **`Deployments` comes from `module-deploy`,** which doesn't exist yet. Until it does, connecting
+  domains runs only with a test stand-in. `ApprovedChanges` is Core's `Change\SensitiveChanges` (a
+  booted module gets it as `Services::approvedChanges()`).
+- **A module provider** so applications get domains through the facade. It waits on `Deployments`.
 - **Events:** `DomainConnected` has no outbox in the Hub yet.
 - **HTTP endpoints:** in the contracts OpenAPI, not wired yet.
 
